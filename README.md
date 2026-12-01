@@ -28,6 +28,8 @@ Das Profil umfasst UI/i18n, Header-/Layout-Beiträge und serverseitige Einstellu
 
 [Plugin Quality](.github/workflows/quality.yml) prüft Plugin-PRs und `main`. Studio kann dieselbe Prüfung über `workflow_call` mit **beiden festen Commit-SHAs** aufrufen; dadurch ist ein neuer Plugin-Commit kein notwendiger Auslöser für eine Core-Gegenprüfung. Der erste unterstützte Host-Vertrag ist noch ein Kandidat; frühere Studio-Versionen bieten die benötigten öffentlichen Verträge nicht. Untergrenze und aktueller Kandidat sind daher zunächst derselbe Stand.
 
+Das Dependency-Audit ist für Läufe im Plugin-Repository verpflichtend. Beim Aufruf aus Studio prüft der Workflow weiterhin Paketbau, Plugin-Qualität und die Integration mit dem angegebenen Studio-Commit.
+
 Die Jobs für Tests und Host-Integration besitzen keine Analyse-/Release-Secrets. Codecov nutzt im gesonderten Analysejob GitHub-OIDC. Nur der offizielle Sonar-Scanner erhält dort den Analysezugang; er liest Quelltexte mit separat erzeugten festen Scanner-Einstellungen und führt keine Plugin-Skripte aus. Fork-PRs erhalten keine Repository-Secrets; eine fehlende erforderliche Sonar-Analyse gilt nicht als bestanden und benötigt einen nach Review vertrauenswürdig übernommenen Stand. Release-Berechtigungen sind nicht eingerichtet.
 
 Vor der Bezeichnung **abgenommene Musterlösung** müssen die terminalen Prüfungen des jeweiligen finalen HEAD, fachliche Reviews und die gezielte manuelle UI-/Screenreader-Abnahme dokumentiert sein. Automatische Screenshots und Axe ersetzen diese Abnahme nicht. Eine Ausnahme benötigt Owner, Ticket, begründetes Risiko und eine überprüfbare Endbedingung.
