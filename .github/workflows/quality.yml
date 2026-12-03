@@ -113,9 +113,16 @@ jobs:
       - name: Pack once and test exact package in a clean consumer
         run: |
           node scripts/studio-peers.ts restore
+          version=$(node -p 'require("./package.json").version')
+          test "$version" = "$(node -p 'require("./plugin.manifest.json").version')"
           pnpm pack --pack-destination .artifacts/candidate
           cp -R "$RUNNER_TEMP/studio-peers" .artifacts/peers
-          node scripts/package-consumer.ts .artifacts/candidate/sva-plugin-application-workspace-0.0.1.tgz "$RUNNER_TEMP/studio-peers" .artifacts/evidence
+          node scripts/package-consumer.ts ".artifacts/candidate/sva-plugin-application-workspace-$version.tgz" "$RUNNER_TEMP/studio-peers" .artifacts/evidence
+      - uses: actions/upload-artifact@v7
+        with:
+          name: plugin-release-package
+          path: plugin/.artifacts/candidate/*.tgz
+          if-no-files-found: error
       - uses: actions/upload-artifact@v7
         with:
           name: plugin-candidate

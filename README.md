@@ -60,7 +60,8 @@ Für einen **sauberen, committeten** Plugin-Kandidaten nach den Tests:
 
 ```sh
 pnpm pack --pack-destination .artifacts/candidate
-node scripts/package-consumer.ts .artifacts/candidate/sva-plugin-application-workspace-0.0.1.tgz .artifacts/peers .artifacts/evidence
+version=$(node -p 'require("./package.json").version')
+node scripts/package-consumer.ts ".artifacts/candidate/sva-plugin-application-workspace-$version.tgz" .artifacts/peers .artifacts/evidence
 node scripts/host-candidate.ts install "$STUDIO_REPO" .artifacts
 STUDIO_REPO="$STUDIO_REPO" pnpm test:e2e
 node scripts/host-candidate.ts uninstall "$STUDIO_REPO"
@@ -77,7 +78,7 @@ Die Host-CI installiert die zur gesperrten Playwright-Version gehörende Chromiu
 ```sh
 pnpm pack
 # Im Studio-Checkout: erzeugtes Paket als direkte App-Dependency installieren.
-pnpm --filter sva-studio-react add /absoluter/pfad/sva-plugin-application-workspace-0.0.1.tgz
+pnpm --filter sva-studio-react add /absoluter/pfad/sva-plugin-application-workspace-0.0.2.tgz
 ```
 
 Der Katalogeintrag verwendet den bestehenden Installationspfad:
