@@ -1,6 +1,6 @@
 {
   "name": "@sva/plugin-application-workspace",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "license": "EUPL-1.2",
   "type": "module",
   "files": [
