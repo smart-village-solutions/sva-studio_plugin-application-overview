@@ -144,14 +144,14 @@ jobs:
     timeout-minutes: 45
     services:
       postgres:
-        image: postgres:17-alpine
+        image: ghcr.io/smart-village-solutions/sva-studio-ci-postgres@sha256:af0fdbc877fc571fd90e131fc083cd84b6ab35e2123a34192592c016cffb8428
         env:
           POSTGRES_PASSWORD: plugin-qa-ci-only
           POSTGRES_DB: plugin_qa_test
         ports: ["5432:5432"]
         options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 12
       redis:
-        image: redis:7-alpine
+        image: &studio_ci_redis_image ghcr.io/smart-village-solutions/sva-studio-ci-redis@sha256:7f7d30b7fdd09467bac58198a1f166dd69789d348d4fe859cccb20e0cf287fbe
         ports: ["6379:6379"]
         options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 12
     env:
@@ -219,6 +219,14 @@ jobs:
         env:
           STUDIO_REPO: ${{ github.workspace }}/studio
         run: pnpm exec playwright test
+      - name: Prepare runtime verification service images
+        env:
+          POSTGRES_IMAGE: ghcr.io/smart-village-solutions/sva-studio-ci-postgres@sha256:32d89e53fae4fdd5b1dfc4d5b3bab30ddc63bc11828467ac89f80e4fcb9ae585
+          REDIS_IMAGE: *studio_ci_redis_image
+        run: |
+          docker pull "${POSTGRES_IMAGE}"
+          docker tag "${POSTGRES_IMAGE}" postgres:16-alpine
+          docker tag "${REDIS_IMAGE}" redis:7-alpine
       - name: Remove optional package and build host without it
         run: |
           cd plugin
